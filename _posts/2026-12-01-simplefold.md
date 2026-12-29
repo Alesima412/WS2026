@@ -172,21 +172,25 @@ ESM2<d-cite key="lin_evolutionary-scale_2023"></d-cite> proposes such a shortcut
 
 ESM2 is trained with a simple task: in an amino acid chain some amino acids get hidden and it has to guess them. To get better at guessing it has to learn similiar information to what MSA provides. For each amino acid, it returns a vecotr of numbers (also called embedding) in which this knowledge is encoded. 
 
-The training of ESM2 is expensive but it happends only once and after that a fast pass through the model replaces the database search for a new protein. One model that does exactly this is ESMFold<d-cite key="lin_evolutionary-scale_2023"></d-cite>: it replaces the MSA with ESM2, but keeps the
-pair representation and triangle updates. We will look into its perfomance later on.
+The training of ESM2 is expensive but it happends only once and after that a fast pass through the model replaces the database search for a new protein. One model that does exactly this is ESMFold<d-cite key="lin_evolutionary-scale_2023"></d-cite>: it replaces the MSA with ESM2, but keeps the pair representation and triangle updates. We will look into its perfomance later on.
 
 
 ## Core Idea
 
-{% include seminar/callout.liquid kind="idea" content="Explain the mechanism in plain language before introducing its mathematical form." %}
+SimpleFold<d-cite key="wang_simplefold_2026"></d-cite> treats protein folding as a generative problem similiar to Text-to-Image models. The authors argue that this generative approach fits protein folding better than the deterministic approach of models like AlphaFold2 because proteins are flexible: the same sequence can have different 3D structures. 
 
-A compact equation can make a mechanism precise:
+Just like in Text-to-Image models there is a prompt and an output.
+{% include seminar/callout.liquid kind="idea" content="The the amino acid sequence is the prompt and the 3D structure is the image. $x_1$ contains all the 3d coordinates of all atoms of the protein" %}
+
+Remember the Flow Matching model formula? For SimpleFold it almost stays the same:
 
 $$
-\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+v_\theta (x_t,t) \rightarrow v_\theta(x_t,s,t)
 $$
 
-Here $Q$, $K$, and $V$ denote queries, keys, and values; $d_k$ is the key dimension. Explain what each operation contributes.
+Here just as before $x_t$ is the position of our noise sample at time $t$, but instead of single number like before it now contains the 3D coordinates of all the atoms of all the aminco acids in the protein. Every point in this high-dimensional space is one arrangement of all atoms of the protein. Most of these arrangements make no physical sense, so the flow moves us to a plausible protein structure. $s$ is now the amino acid sequence as an additional input. 
+
+Similar to ESMFold, SimpleFold replaces MSA with ESM2. But it also doesn't use pair representation or triangle updates and relies solely on regular transformer blocks.
 
 ## How It Works
 
