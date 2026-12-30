@@ -1,27 +1,3 @@
-@article{hayes_simulating_2025,
-	title = {Simulating 500 million years of evolution with a language model},
-	volume = {387},
-	issn = {0036-8075, 1095-9203},
-	url = {https://www.science.org/doi/10.1126/science.ads0018},
-	doi = {10.1126/science.ads0018},
-	abstract = {More than 3 billion years of evolution have produced an image of biology encoded into the space of natural proteins. Here, we show that language models trained at scale on evolutionary data can generate functional proteins that are far away from known proteins. We present ESM3, a frontier multimodal generative language model that reasons over the sequence, structure, and function of proteins. ESM3 can follow complex prompts combining its modalities and is highly responsive to alignment to improve its fidelity. We have prompted ESM3 to generate fluorescent proteins. Among the generations that we synthesized, we found a bright fluorescent protein at a far distance (58\% sequence identity) from known fluorescent proteins, which we estimate is equivalent to simulating 500 million years of evolution.
-          , 
-            Editor’s summary
-            
-              A protein sequence encodes the information needed to determine the three-dimensional structure and cellular function of said protein. Advances in machine learning and the availability of large public repositories of sequence, structural, and functional data are enabling researchers to understand this code and build on it. Hayes
-              et al
-              . now present ESM3, a protein language model that enables the programmed generation of protein structure and sequence in response to user prompts. The authors demonstrate versatility across a range of motif scaffolding and key word–prompted generation tasks. As an example of the functional sensitivity of ESM3, they produced highly diverged variants of green fluorescent protein that retain the ability to fold and produce the protein-derived chromophore. —Michael A. Funk},
-	language = {en},
-	number = {6736},
-	urldate = {2026-11-03},
-	journal = {Science},
-	author = {Hayes, Thomas and Rao, Roshan and Akin, Halil and Sofroniew, Nicholas J. and Oktay, Deniz and Lin, Zeming and Verkuil, Robert and Tran, Vincent Q. and Deaton, Jonathan and Wiggert, Marius and Badkundri, Rohil and Shafkat, Irhum and Gong, Jun and Derry, Alexander and Molina, Raul S. and Thomas, Neil and Khan, Yousuf A. and Mishra, Chetan and Kim, Carolyn and Bartie, Liam J. and Nemeth, Matthew and Hsu, Patrick D. and Sercu, Tom and Candido, Salvatore and Rives, Alexander},
-	month = feb,
-	year = {2025},
-	pages = {850--858},
-	file = {Full Text PDF:C\:\\Users\\alexs\\Zotero\\storage\\GDJFAMMS\\Hayes et al. - 2025 - Simulating 500 million years of evolution with a language model.pdf:application/pdf},
-}
-
 @inproceedings{lipman_flow_2023,
 	title = {Flow {Matching} for {Generative} {Modeling}},
 	url = {http://arxiv.org/abs/2210.02747},
@@ -165,4 +141,20 @@ url = {https://doi.org/10.1107/S0907444906047287}
   year    = "2024",
   month   = "January",
   url     = "https://mlg.eng.cam.ac.uk/blog/2024/01/20/flow-matching.html"
+}
+
+@InProceedings{pmlr-v235-jing24a,
+  title = 	 {{A}lpha{F}old Meets Flow Matching for Generating Protein Ensembles},
+  author =       {Jing, Bowen and Berger, Bonnie and Jaakkola, Tommi},
+  booktitle = 	 {Proceedings of the 41st International Conference on Machine Learning},
+  pages = 	 {22277--22303},
+  year = 	 {2024},
+  editor = 	 {Salakhutdinov, Ruslan and Kolter, Zico and Heller, Katherine and Weller, Adrian and Oliver, Nuria and Scarlett, Jonathan and Berkenkamp, Felix},
+  volume = 	 {235},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {21--27 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v235/main/assets/jing24a/jing24a.pdf},
+  url = 	 {https://proceedings.mlr.press/v235/jing24a.html},
+  abstract = 	 {The biological functions of proteins often depend on dynamic structural ensembles. In this work, we develop a flow-based generative modeling approach for learning and sampling the conformational landscapes of proteins. We repurpose highly accurate single-state predictors such as AlphaFold and ESMFold and fine-tune them under a custom flow matching framework to obtain sequence-conditioned generative models of protein structure called AlphaFlow and ESMFlow. When trained and evaluated on the PDB, our method provides a superior combination of precision and diversity compared to AlphaFold with MSA subsampling. When further trained on ensembles from all-atom MD, our method accurately captures conformational flexibility, positional distributions, and higher-order ensemble observables for unseen proteins. Moreover, our method can diversify a static PDB structure with faster wall-clock convergence to certain equilibrium properties than replicate MD trajectories, demonstrating its potential as a proxy for expensive physics-based simulations. Code is available at https://github.com/bjing2016/alphaflow.}
 }
