@@ -1,9 +1,9 @@
 ---
 layout: seminar
 seminar: true
-order: 3
+order: 10
 title: "SimpleFold: The bitter lesson all over again?"
-research_category: Authoring example
+research_category: Protein Folding
 hook: Why a plain transformer can fold proteins—and why it still learns from AlphaFold
 description: A concise template for a scientific seminar article.
 student_author: Alexander Sideridis Mahns
@@ -32,7 +32,7 @@ toc:
   - name: Takeaways
 at_a_glance:
   problem: "SOTA protein folding models rely on hand-designed, compute-heavy components and it is unclear whether these modules are really needed"
-  key_idea: "Treat protein folding as a sequence-conditioned generative task and train a general-purpose transformer with flow matching, scaled to 3B parameters."
+  key_idea: "Treat protein folding as a generative problem and train a model with general-purpose transformers and flow matching, scaled up to 3B parameters."
   why_it_matters: "SimpleFold gets close to AlphaFold2 without its hand-designed components, but still falls behind on the harder of the two main benchmarks. This means that SimpleFold so far only partly confirms Sutton's Bitter Lesson."
 ---
 
@@ -115,7 +115,7 @@ $$x_{t+\Delta t} = x_t + \Delta t \cdot v_\theta(x_t, t)$$
 
 At the beginning, both targets are still possible, so the predicted velocity is a compromise between both. But with every step, one of them becomes more likely and the velocity points more and more clearly towards it. In the end, we arrive at $6$ or $10$, and not somewhere in between.
 <aside class="seminar-sidenote" aria-label="Symmetry edge case">
-<p><strong>What if we do land right at $(4, 0.5)$ even with small steps?</strong> With a symmetric Gaussian distribution, only the starting point $x_0 = 0$ would stay on that line and end up at $8$. But the distribution is continuous, so sampling $x_0 = 0$ has probability zero.</p>
+<p><strong>What if we do land right at $(4, 0.5)$ even with small steps?</strong> With a symmetric Gaussian distribution, only the starting point $x_0 = 0$ would end up at $8$. But the distribution is continuous, so sampling $x_0 = 0$ has probability zero.</p>
 </aside>
 #### Try different amounts of steps
 Consider this 2D data set in the shape of two moons. By changing the amount of steps you can see how much the result changes. 
