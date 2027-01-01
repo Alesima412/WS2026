@@ -372,7 +372,7 @@ The authors tested SimpleFold performance on the two major protein folding bench
 | SimpleFold-1.6B| $0.835$  | $0.712$  |
 | ESMFold        | $0.853$  | $0.701$  |
 
-SimpleFold achieves on par performance with ESMFold even surpassing it on the more difficult CASP14 benchmark, while still falling behind AlphaFold2's performance in both. You might remember from before that both SimpleFold and ESMFold don't use MSA, which might be the reason behind the performance gap. But ESMFold still uses pair representation and triangle updates. This suggests that SimpleFold is able to learn the information provided by them from data.
+SimpleFold achieves a performance comparable with ESMFold even surpassing it on the more difficult CASP14 benchmark, while still falling behind AlphaFold2's performance in both. You might remember from before that both SimpleFold and ESMFold don't use MSA, which might be the reason behind the performance gap. But ESMFold still uses pair representation and triangle updates. This suggests that SimpleFold is able to learn the information provided by them from data.
 
 The conclusion regarding MSA gets further supported by the folding performance of AlphaFold2 and SimpleFold on proteins with only a few or even no related proteins(i.e orphan and de novo proteins). MSA can hardly help here, which might be the reason that SimpleFold outperforms AlphaFold2 on de novo proteins and has similar performance on orphan proteins.
 
@@ -449,4 +449,4 @@ What speaks against it?
 - The domain knowledge it removed from its architecture by not using MSA, pair representation and triangle updates at least to some extent moved into its training data.
 - SimpleFold seems to be able to learn most of the knowledge that pair representation and triangle updates provide, while the knowledge MSA provides and SimpleFold is missing might be the reason for the gap between MSA based Models and SimpleFold.
 
-Based on these points, it is fair to say that SimpleFold itself is only partly a confirmation of Sutton's bitter lesson for protein folding. It shows that some parts of the domain knowledge which has been seen as crucial to protein folding before are in fact not necessarily crucial and can be learned from data.
+Based on these points, it is fair to say that SimpleFold itself is only partly a confirmation of Sutton's bitter lesson for protein folding. It shows that some parts of the domain knowledge which has been seen as crucial to protein folding before do not have to be built into the architecture, but can be learned from data.
